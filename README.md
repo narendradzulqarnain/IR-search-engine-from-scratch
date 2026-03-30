@@ -102,8 +102,6 @@ decoded = EliasGammaPostings.decode(encoded)   # → [34, 67, 89, 454]
 
 BM25 is a probabilistic ranking function that improves on TF-IDF by adding **TF saturation** and **document length normalization**.
 
-$$\text{Score}(D, Q) = \sum_{t \in Q} \underbrace{\log\!\left(\frac{N - \text{df}(t) + 0.5}{\text{df}(t) + 0.5} + 1\right)}_{\text{IDF}(t)} \cdot \underbrace{\frac{\text{tf}(t,D) \cdot (k_1+1)}{\text{tf}(t,D) + k_1\left(1 - b + b\frac{|D|}{\text{avgdl}}\right)}}_{\text{tf\_norm}(t,D)}$$
-
 Default parameters: `k1=1.5`, `b=0.75`.
 
 **Evaluation results (30 queries, k=1000):**
@@ -168,7 +166,7 @@ The final index format is **identical to BSBI** — all retrieval methods work o
 
 Run standalone:
 ```bash
-python spimi.py   # writes to index_spimi/
+python spimi.py   # writes to index/
 ```
 
 Or via the unified CLI:

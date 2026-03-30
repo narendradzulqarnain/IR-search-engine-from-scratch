@@ -169,7 +169,7 @@ if __name__ == '__main__':
     spimi = SPIMIIndex(
         data_dir='collection',
         postings_encoding=VBEPostings,
-        output_dir='index_spimi',
+        output_dir='index',
     )
     spimi.index(memory_limit=1_000_000)
 
